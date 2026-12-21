@@ -1,27 +1,35 @@
-# California Housing Price Prediction
+# California housing price prediction
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Scikit-Learn](https://img.shields.io/badge/scikit--learn-F7931E.svg?style=flat&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
-[![Pandas](https://img.shields.io/badge/pandas-150458.svg?style=flat&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+How accurately can geographic, household and income features estimate the median house value of a California district? This notebook compares three regressors using historical 1990 census data. Predictions describe districts, not individual homes or current market values.
 
-## 📌 Project Overview
+## Analysis
 
-This project builds and benchmarks regression models to predict **median house value** for California districts using the classic 1990 California Census housing dataset. Beyond fitting a model, the goal is to demonstrate a complete, defensible data science workflow:
+1. Inspect distributions and correlations in `housing.csv`. The target is `median_house_value`.
+2. Split the data into training and holdout sets with a fixed random seed and 20% held out.
+3. Fit preprocessing on training rows. The scikit-learn workflow includes imputation, scaling and one-hot encoding.
+4. Compare linear regression, random forest and gradient boosting using MAE, MSE, RMSE and R². Review the three model-specific output CSVs alongside the notebook.
 
-*   **Exploratory Data Analysis (EDA)** to understand distributions, correlations, and data quality issues
-*   **Feature Engineering** to convert raw census fields into model-ready signals (e.g., income stratification, geospatial context)[cite: 1]
-*   **Preprocessing Pipelines** built with `scikit-learn`'s `Pipeline` and `ColumnTransformer` to avoid data leakage and ensure reproducibility[cite: 1]
-*   **Model Benchmarking** across a linear baseline and two ensemble tree methods (Random Forest, Gradient Boosting)[cite: 1]
-*   **Evaluation** using MAE, MSE, RMSE, and R² to translate model performance into business-relevant insights[cite: 1]
+## Reproduce locally
 
-**Dataset:** `housing.csv` — 1990 California census data at the block-group ("district") level, with features including geographic coordinates, housing age, room/bedroom counts, population, households, median income, and proximity to the ocean[cite: 1]. The target variable is `median_house_value`[cite: 1].
+Use Python 3.11 in a fresh environment from the repository root.
 
----
+```sh
+python -m venv .venv
+# Activate with .venv/Scripts/Activate.ps1 in PowerShell or source .venv/bin/activate on Unix
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+jupyter lab California_Housing_Price_Prediction.ipynb
+```
 
-## 🛠️ Project Architecture & Workflow
+Choose the environment's kernel and run all cells in order. Running the export cells overwrites the output CSVs. Use a clean working copy and compare the new results before committing them.
 
-```text
-├── housing.csv               # Raw 1990 California Census dataset
-├── housing_prediction.ipynb  # End-to-end Jupyter Notebook (EDA -> Pipeline -> Modeling)
-└── README.md                 # Project documentation
+## File guide
+
+- [Notebook](California_Housing_Price_Prediction.ipynb) — charts, preprocessing, model fitting and evaluation.
+- `housing.csv` — source data. The three `*_output.csv` files contain model outputs.
+- `requirements.txt` — proposed compatible package ranges for JupyterLab, NumPy, pandas, Matplotlib, seaborn and scikit-learn.
+- `tests/` — input schema, positive target and notebook syntax checks. These checks do not train models.
+
+## Limitations and next steps
+
+The random holdout may contain districts near training observations. Compare geographically separated folds, report variation across folds and capture exact package versions after a clean run. Verify source provenance and reuse terms before redistribution.
